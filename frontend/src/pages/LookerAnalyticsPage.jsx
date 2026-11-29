@@ -22,7 +22,7 @@ const mockReports = {
       { label: 'Total Records Syncing', value: '45,820' },
       { label: 'Active Deficit Centers', value: '2' },
       { label: 'Avg Depletion Rate', value: '24.5 units/day' },
-      { label: 'Looker Cache Refresh', value: '12m ago' }
+      { label: 'Enterprise Cache Sync', value: '12m ago' }
     ],
     chartData: [
       { name: 'Walajah', stockRemaining: 15, dailyConsumption: 40, transferNeeded: 150 },
@@ -56,7 +56,7 @@ const mockReports = {
       { label: 'Total IPD Registrations', value: '12,940' },
       { label: 'Climate Outbreak Risk Index', value: 'High (0.88)' },
       { label: 'Bed Capacity Reserved', value: '22%' },
-      { label: 'Looker Dashboard ID', value: 'lk_f43b_8' }
+      { label: 'Enterprise Dashboard ID', value: 'lk_f43b_8' }
     ],
     chartData: [
       { name: 'Week 1', normalVisits: 140, surgeVisits: 190 },
@@ -90,10 +90,10 @@ export default function LookerAnalyticsPage() {
         <div>
           <h1 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2.5">
             <BarChart3 className="text-emerald-600" size={26} />
-            Looker BI Insights Studio
+            Google Cloud Looker Enterprise Studio
           </h1>
           <p className="text-xs text-slate-500 font-semibold mt-1">
-            Enterprise-grade district health intelligence dashboarding and Looker reports
+            Google Cloud Enterprise Analytics & Regional Health BI Reports
           </p>
         </div>
 
@@ -114,7 +114,7 @@ export default function LookerAnalyticsPage() {
               className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800 cursor-pointer shadow-md transition-all"
             >
               <ExternalLink size={13} />
-              <span>Open in Looker Studio</span>
+              <span>Open in Looker Enterprise</span>
             </a>
           )}
         </div>
@@ -198,7 +198,7 @@ export default function LookerAnalyticsPage() {
                 <div className="bg-blue-600 text-white p-1.5 rounded-lg">
                   <Layers size={14} />
                 </div>
-                <span className="text-[10px] font-black text-slate-600 tracking-wider font-mono">LOOKER EXPLORER</span>
+                <span className="text-[10px] font-black text-slate-600 tracking-wider font-mono">LOOKER ENTERPRISE ANALYTICS</span>
               </div>
               <div className="flex items-center gap-4 text-[10px] text-slate-400 font-bold font-mono">
                 <span>PROJECT: AAROGYAOS_CF</span>

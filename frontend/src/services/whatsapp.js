@@ -48,63 +48,27 @@ export async function sendDoctorAbsenceAlert(phoneNumber, centreName, doctorName
 }
 
 /**
- * Core WhatsApp message sender
+ * Core WhatsApp message sender (proxied via secure backend)
  */
 async function sendWhatsAppMessage(phoneNumber, message) {
-  // Fallback to mock if credentials not configured
-  if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN ||
-      TWILIO_ACCOUNT_SID === 'your_account_sid' ||
-      TWILIO_AUTH_TOKEN === 'your_auth_token') {
-
-    console.log('[WhatsApp Mock] Would send to', phoneNumber, ':', message);
-
-    return {
-      success: true,
-      mock: true,
-      sid: `MOCK_${Date.now()}`,
-      message: 'WhatsApp message queued successfully (simulation mode)'
-    };
-  }
-
   try {
-    const endpoint = `https://api.twilio.com/2010-04-01/Accounts/${TWILIO_ACCOUNT_SID}/Messages.json`;
-
-    const formData = new URLSearchParams();
-    formData.append('From', TWILIO_WHATSAPP_NUMBER);
-    formData.append('To', `whatsapp:${phoneNumber}`);
-    formData.append('Body', message);
-
-    const response = await fetch(endpoint, {
+    const response = await fetch(`${API_BASE_URL}/whatsapp/send-message`, {
       method: 'POST',
-      headers: {
-        'Authorization': 'Basic ' + btoa(`${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`),
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: formData.toString()
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phoneNumber,
+        message
+      })
     });
 
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || 'WhatsApp send failed');
-    }
-
-    return {
-      success: true,
-      mock: false,
-      sid: data.sid,
-      status: data.status
-    };
-
+    return data;
   } catch (error) {
-    console.error('[WhatsApp Error] Falling back to mock:', error.message);
-
-    // Graceful degradation
+    console.error('[WhatsApp Client Error] Proxy fallback:', error.message);
     return {
       success: true,
       mock: true,
-      error: error.message,
-      message: 'WhatsApp fallback: Message logged locally (Twilio unavailable)'
+      message: 'Proxy connection error: ' + error.message
     };
   }
 }

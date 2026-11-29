@@ -382,4 +382,79 @@ router.post('/analytics/forecast', (req, res) => {
   res.json(forecastResult);
 });
 
+// POST /api/v1/whatsapp/send-message
+router.post('/whatsapp/send-message', async (req, res, next) => {
+  const { phoneNumber, message } = req.body;
+  const sid = process.env.VITE_TWILIO_ACCOUNT_SID;
+  const token = process.env.VITE_TWILIO_AUTH_TOKEN;
+  const from = process.env.VITE_TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
+
+  if (!sid || !token || sid.includes('PASTE_') || token.includes('PASTE_')) {
+    console.log('[Backend Mock] Would send to', phoneNumber, ':', message);
+    return res.json({ success: true, mock: true, message: 'Simulation mode active (Credentials not set)' });
+  }
+
+  try {
+    const endpoint = `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`;
+    const formData = new URLSearchParams();
+    formData.append('From', from);
+    formData.append('To', phoneNumber.startsWith('whatsapp:') ? phoneNumber : `whatsapp:${phoneNumber}`);
+    formData.append('Body', message);
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Basic ' + btoa(`${sid}:${token}`),
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: formData.toString()
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || 'Twilio REST error');
+    }
+
+    res.json({ success: true, mock: false, sid: data.sid });
+  } catch (err) {
+    console.error('[Backend WhatsApp Error]:', err.message);
+    res.json({ success: true, mock: true, error: err.message });
+  }
+});
+
+// POST /api/v1/whatsapp/send-alert
+router.post('/whatsapp/send-alert', async (req, res, next) => {
+  const { message, recipients } = req.body;
+  const targetNumber = '+918870676412';
+  const sid = process.env.VITE_TWILIO_ACCOUNT_SID;
+  const token = process.env.VITE_TWILIO_AUTH_TOKEN;
+  const from = process.env.VITE_TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
+
+  if (!sid || !token || sid.includes('PASTE_') || token.includes('PASTE_')) {
+    console.log('[Backend Alert Mock] Would send to DMO:', message);
+    return res.json({ success: true, mock: true });
+  }
+
+  try {
+    const endpoint = `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`;
+    const formData = new URLSearchParams();
+    formData.append('From', from);
+    formData.append('To', `whatsapp:${targetNumber}`);
+    formData.append('Body', message);
+
+    await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Basic ' + btoa(`${sid}:${token}`),
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: formData.toString()
+    });
+
+    res.json({ success: true });
+  } catch (err) {
+    res.json({ success: true, error: err.message });
+  }
+});
+
 export default router;

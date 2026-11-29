@@ -78,7 +78,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* AI-Powered Epic Features Section */}
-      <div className={`grid grid-cols-1 ${canSeeWhatsApp ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-6 mb-8`}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         
         {/* Voice AI Agent Card */}
         <div 
@@ -155,43 +155,6 @@ export default function DashboardPage() {
             <span>Google Maps • Earth Engine</span>
           </div>
         </div>
-
-        {/* WhatsApp Alerts Card - Only for District Admin */}
-        {canSeeWhatsApp && (
-          <div
-            onClick={() => navigate('/whatsapp')}
-            className="group cursor-pointer rounded-2xl bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 p-6 border border-emerald-200/50 shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 relative overflow-hidden"
-          >
-            {/* Cloud Badge */}
-            <div className="absolute top-4 right-4 flex items-center gap-1 bg-emerald-600 text-white px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wide">
-              <Zap size={10} />
-              <span>Cloud API</span>
-            </div>
-
-            {/* Icon */}
-            <div className="flex items-center justify-center mb-4">
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-lg">
-                <MessageSquare size={32} strokeWidth={2.5} />
-              </div>
-            </div>
-
-            {/* Title */}
-            <h3 className="text-lg font-extrabold text-slate-900 text-center mb-2 tracking-tight">
-              WhatsApp Alert System
-            </h3>
-
-            {/* Description */}
-            <p className="text-xs text-slate-600 text-center font-medium leading-relaxed">
-              Automated bulk notification system reaching 1000+ healthcare workers via WhatsApp Business API
-            </p>
-
-            {/* Tech Stack Indicator */}
-            <div className="mt-4 pt-3 border-t border-emerald-200/50 flex items-center justify-center gap-1.5 text-[9px] text-emerald-700 font-semibold">
-              <Sparkles size={10} />
-              <span>WhatsApp Business API</span>
-            </div>
-          </div>
-        )}
 
       </div>
 

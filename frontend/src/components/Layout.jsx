@@ -68,7 +68,7 @@ export default function Layout({ children }) {
       { icon: Heart, label: getTranslation('ashaTrack', language), path: '/asha', roles: ['District Admin', 'ASHA Worker'] },
       { icon: Beaker, label: getTranslation('labAudit', language), path: '/labs', roles: ['District Admin', 'PHC Staff'] },
       { icon: Map, label: getTranslation('publicHealthMap', language), path: '/map', roles: ['District Admin'] },
-      { icon: BarChart3, label: 'Looker Analytics', path: '/looker', roles: ['District Admin'] },
+      { icon: BarChart3, label: 'Looker Enterprise Studio', path: '/looker', roles: ['District Admin'] },
     ];
 
     // Filter based on user role
