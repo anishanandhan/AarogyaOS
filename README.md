@@ -250,7 +250,7 @@ The automated workflow validates all code quality gates in sequence:
 2. Create a feature branch (`git checkout -b feature/improvement`).
 3. Commit your changes (`git commit -m "feat: improve performance"`).
 4. Push to the branch (`git push origin feature/improvement`).
-5. Open a Pull Request.
+5. Open a Pull Request..
 
 ## Whats Next?
 - [ ] Add real-time PostgreSQL replication from AlloyDB to BigQuery.
